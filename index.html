@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sercolab — Treinamentos, Consultorias e Desenvolvimento Humano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+<script src="image-slot.js"></script>
+<style>
+  :root{
+    --ink:        oklch(0.28 0.05 274);
+    --ink-soft:   oklch(0.46 0.045 274);
+    --blue:       oklch(0.53 0.155 274);
+    --blue-deep:  oklch(0.42 0.15 275);
+    --blue-bright:oklch(0.64 0.15 278);
+    --mint:       oklch(0.84 0.17 168);
+    --mint-deep:  oklch(0.66 0.14 168);
+    --tint:       oklch(0.96 0.022 272);
+    --tint-2:     oklch(0.93 0.032 272);
+    --bg:         oklch(0.985 0.006 274);
+    --surface:    #ffffff;
+    --line:       oklch(0.90 0.016 272);
+    --shadow-sm:  0 1px 2px oklch(0.4 0.05 274 / .07), 0 4px 14px oklch(0.4 0.05 274 / .07);
+    --shadow-md:  0 6px 30px oklch(0.35 0.06 274 / .13);
+    --shadow-lg:  0 24px 70px oklch(0.30 0.08 276 / .22);
+    --r-sm: 10px; --r-md: 16px; --r-lg: 26px; --r-xl: 36px;
+    --maxw: 1240px;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--blue); color:#fff; }
+
+  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:.55em;
+    font-weight:600; font-size:.98rem; line-height:1;
+    padding:.95em 1.5em; border-radius:100px;
+    border:1px solid transparent; cursor:pointer;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s, color .25s;
+    white-space:nowrap;
+  }
+  .btn svg{ width:1.05em; height:1.05em; }
+  .btn-primary{ background:var(--blue); color:#fff; box-shadow:0 8px 24px oklch(0.53 0.155 274 / .32); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 34px oklch(0.53 0.155 274 / .42); background:var(--blue-deep); }
+  .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+  .btn-ghost:hover{ border-color:var(--blue); color:var(--blue); transform:translateY(-2px); }
+  .btn-light{ background:#fff; color:var(--blue-deep); }
+  .btn-light:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.6em;
+    font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--blue); margin-bottom:1.1rem;
+  }
+  .eyebrow::before{ content:""; width:26px; height:2px; background:var(--blue); display:inline-block; }
+  .eyebrow.center{ justify-content:center; }
+
+  h1,h2,h3{ font-weight:700; line-height:1.06; letter-spacing:-0.02em; }
+  .section-title{ font-size:clamp(2rem, 4vw, 3.1rem); }
+  .lead{ font-size:clamp(1.05rem,1.5vw,1.3rem); color:var(--ink-soft); line-height:1.6; }
+
+  section{ position:relative; }
+  .pad{ padding:clamp(72px,9vw,140px) 0; }
+
+  /* ---------- reveal ---------- */
+  [data-reveal]{ opacity:0; transform:translateY(34px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].in{ opacity:1; transform:none; }
+  [data-reveal][data-d="1"]{ transition-delay:.08s; }
+  [data-reveal][data-d="2"]{ transition-delay:.16s; }
+  [data-reveal][data-d="3"]{ transition-delay:.24s; }
+  [data-reveal][data-d="4"]{ transition-delay:.32s; }
+  [data-reveal][data-d="5"]{ transition-delay:.40s; }
+  @media (prefers-reduced-motion:reduce){ [data-reveal]{ opacity:1 !important; transform:none !important; } }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    transition:background .35s, box-shadow .35s, padding .35s;
+    padding:18px 0;
+  }
+  header.nav.scrolled{ background:oklch(0.985 0.005 250 / .82); backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--line); padding:11px 0; }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .logo{ display:flex; align-items:center; gap:.65rem; font-weight:800; font-size:1.45rem; letter-spacing:-0.04em; }
+  .logo .mark{ width:40px; height:40px; border-radius:11px; display:block; box-shadow:var(--shadow-sm); }
+  .logo .wm{ line-height:1; }
+  .logo b{ color:var(--blue); }
+  .nav.scrolled .logo .mark{ width:34px; height:34px; }
+  .nav-links{ display:flex; align-items:center; gap:6px; }
+  .nav-links a{ font-weight:500; font-size:.96rem; color:var(--ink-soft); padding:.5em .85em; border-radius:8px; transition:color .2s, background .2s; }
+  .nav-links a:hover{ color:var(--blue); background:var(--tint); }
+  .nav-cta{ display:flex; align-items:center; gap:12px; }
+  .burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; }
+  .burger span{ width:24px; height:2px; background:var(--ink); border-radius:2px; transition:.3s; }
+  .mobile-menu{ display:none; }
+
+  @media (max-width:920px){
+    .nav-links, .nav-cta .btn{ display:none; }
+    .burger{ display:flex; }
+    .mobile-menu{
+      display:block; position:fixed; inset:0 0 0 auto; width:min(82vw,360px);
+      background:var(--surface); z-index:120; transform:translateX(100%);
+      transition:transform .4s cubic-bezier(.2,.8,.2,1); box-shadow:var(--shadow-lg);
+      padding:96px 28px 28px;
+    }
+    .mobile-menu.open{ transform:none; }
+    .mobile-menu a{ display:block; font-size:1.25rem; font-weight:600; padding:14px 0; border-bottom:1px solid var(--line); }
+    .scrim{ position:fixed; inset:0; background:oklch(0.2 0.04 254 / .4); z-index:110; opacity:0; pointer-events:none; transition:opacity .3s; }
+    .scrim.open{ opacity:1; pointer-events:auto; }
+    .m-close{ position:absolute; top:26px; right:24px; background:none; border:none; font-size:2rem; cursor:pointer; color:var(--ink); }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:clamp(130px,17vw,200px) 0 clamp(60px,7vw,110px); position:relative; overflow:hidden; }
+  .hero-bg{ position:absolute; inset:0; z-index:-1; background:
+      radial-gradient(900px 600px at 78% -8%, oklch(0.9 0.06 274 / .85), transparent 60%),
+      radial-gradient(640px 480px at 12% 8%, oklch(0.9 0.09 168 / .35), transparent 55%),
+      radial-gradient(700px 500px at -5% 60%, oklch(0.93 0.04 274 / .6), transparent 55%);
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:center; }
+  .hero h1{ font-size:clamp(2.5rem, 5.4vw, 4.4rem); }
+  .hero h1 em{ font-family:var(--serif); font-style:italic; font-weight:500; color:var(--blue); }
+  .hero .lead{ margin:1.6rem 0 2.2rem; max-width:33ch; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .hero-tags{ display:flex; gap:10px; flex-wrap:wrap; margin-top:2.4rem; }
+  .tag{ font-size:.82rem; font-weight:500; color:var(--ink-soft); background:#fff; border:1px solid var(--line); padding:.5em 1em; border-radius:100px; box-shadow:var(--shadow-sm); }
+
+  .hero-visual{ position:relative; }
+  .hero-card{ border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-lg); aspect-ratio:4/5; }
+  .hero-visual .float{
+    position:absolute; background:#fff; border-radius:var(--r-md); box-shadow:var(--shadow-md);
+    padding:16px 18px; display:flex; align-items:center; gap:12px;
+  }
+  .float-1{ bottom:26px; left:-26px; }
+  .float-2{ top:30px; right:-22px; }
+  .float .ring{ width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:700; flex-shrink:0; }
+  .float small{ display:block; color:var(--ink-soft); font-size:.74rem; }
+  .float strong{ font-size:1.05rem; }
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; gap:48px; }
+    .hero-visual{ max-width:440px; }
+    .float-1{ left:-8px; } .float-2{ right:-8px; }
+  }
+
+  /* ---------- IMAGE PLACEHOLDER ---------- */
+  image-slot{ --slot-bg:var(--tint); }
+  .ph{
+    width:100%; height:100%; background:
+      repeating-linear-gradient(45deg, oklch(0.9 0.03 248) 0 12px, oklch(0.93 0.02 248) 12px 24px);
+    display:grid; place-items:center; color:var(--blue-deep); font-family:ui-monospace,monospace; font-size:.78rem; letter-spacing:.02em;
+  }
+
+  /* ---------- LOGOS STRIP ---------- */
+  .clients{ padding:46px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--surface); }
+  .clients p{ text-align:center; color:var(--ink-soft); font-size:.84rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; margin-bottom:26px; }
+  .client-row{ display:flex; flex-wrap:wrap; gap:18px 56px; justify-content:center; align-items:center; opacity:.72; }
+  .client{ font-weight:700; font-size:1.15rem; letter-spacing:-0.02em; color:var(--ink-soft); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:.95fr 1.05fr; gap:64px; align-items:center; }
+  .about-visual{ position:relative; }
+  .about-visual .stack-a{ border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-md); aspect-ratio:5/6; }
+  .about-visual .stack-b{ position:absolute; bottom:-34px; right:-30px; width:46%; border-radius:var(--r-md); overflow:hidden; box-shadow:var(--shadow-lg); aspect-ratio:1/1; border:6px solid #fff; }
+  .about h2{ font-size:clamp(1.9rem,3.4vw,2.8rem); margin-bottom:1.3rem; }
+  .about h2 em{ font-family:var(--serif); font-style:italic; color:var(--blue); font-weight:500; }
+  .about p + p{ margin-top:1.1rem; }
+  .pillars{ display:grid; grid-template-columns:1fr 1fr; gap:22px 30px; margin-top:2.4rem; }
+  .pillar{ display:flex; gap:14px; }
+  .pillar .ic{ width:42px; height:42px; border-radius:12px; background:var(--tint); color:var(--blue); display:grid; place-items:center; flex-shrink:0; }
+  .pillar .ic svg{ width:22px; height:22px; }
+  .pillar h4{ font-size:1.02rem; margin-bottom:.2rem; }
+  .pillar small{ color:var(--ink-soft); font-size:.9rem; line-height:1.45; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; gap:64px; } .about-visual{ max-width:440px; } .pillars{ grid-template-columns:1fr; } }
+
+  /* ---------- SERVICES ---------- */
+  .services{ background:linear-gradient(180deg, var(--tint) 0%, var(--bg) 100%); }
+  .svc-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:54px; flex-wrap:wrap; }
+  .svc-head .lead{ max-width:42ch; }
+  .svc-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .svc-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:38px 36px; position:relative; overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+  }
+  .svc-card::after{ content:""; position:absolute; inset:auto auto -40% -10%; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, oklch(0.84 0.17 168 / .18), transparent 70%); opacity:0; transition:opacity .4s; }
+  .svc-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-md); border-color:transparent; }
+  .svc-card:hover::after{ opacity:1; }
+  .svc-num{ font-family:var(--serif); font-style:italic; font-size:1.1rem; color:var(--blue); opacity:.7; }
+  .svc-ic{ width:56px; height:56px; border-radius:16px; background:var(--blue); color:#fff; display:grid; place-items:center; margin:18px 0 22px; box-shadow:0 10px 24px oklch(0.53 0.155 274 / .3); }
+  .svc-ic svg{ width:28px; height:28px; }
+  .svc-card h3{ font-size:1.4rem; margin-bottom:.6rem; }
+  .svc-card p{ color:var(--ink-soft); font-size:.98rem; }
+  .svc-list{ list-style:none; margin-top:18px; display:flex; flex-direction:column; gap:9px; }
+  .svc-list li{ display:flex; align-items:center; gap:10px; font-size:.92rem; color:var(--ink-soft); }
+  .svc-list li::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--mint-deep); flex-shrink:0; }
+  @media (max-width:760px){ .svc-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- STATS ---------- */
+  .stats{ background:var(--blue-deep); color:#fff; }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .stat{ text-align:center; }
+  .stat .num{ font-size:clamp(2.6rem,5vw,3.8rem); font-weight:800; letter-spacing:-0.03em; line-height:1; background:linear-gradient(180deg,#fff, var(--mint)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat .lbl{ margin-top:.7rem; color:oklch(0.86 0.04 248); font-size:.96rem; }
+  .stats-grid .stat:not(:last-child){ border-right:1px solid oklch(0.6 0.08 250 / .35); }
+  @media (max-width:760px){ .stats-grid{ grid-template-columns:1fr 1fr; gap:40px 20px; } .stats-grid .stat{ border-right:none !important; } }
+
+  /* ---------- GALLERY (instagram) ---------- */
+  .gallery{ background:var(--surface); }
+  .ig-head{ display:flex; align-items:center; gap:26px; margin-bottom:40px; flex-wrap:wrap; }
+  .ig-avatar{ width:96px; height:96px; border-radius:50%; padding:3px; background:conic-gradient(from 210deg, var(--mint), var(--blue-bright), var(--blue), var(--mint)); flex-shrink:0; }
+  .ig-avatar .inner{ width:100%; height:100%; border-radius:50%; overflow:hidden; border:3px solid #fff; background:var(--tint); }
+  .ig-meta{ flex:1; min-width:240px; }
+  .ig-handle{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .ig-handle h3{ font-size:1.5rem; }
+  .ig-handle .verified{ color:var(--blue); display:inline-flex; }
+  .ig-handle .verified svg{ width:20px; height:20px; }
+  .ig-follow{ font-size:.9rem; font-weight:600; color:#fff; background:var(--blue); padding:.5em 1.2em; border-radius:100px; }
+  .ig-stats{ display:flex; gap:30px; margin-top:12px; }
+  .ig-stats span{ font-size:.96rem; color:var(--ink-soft); }
+  .ig-stats b{ color:var(--ink); }
+  .ig-bio{ margin-top:14px; font-size:.95rem; color:var(--ink-soft); max-width:52ch; }
+
+  .ig-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .ig-tile{ position:relative; aspect-ratio:1/1; border-radius:var(--r-sm); overflow:hidden; cursor:pointer; background:var(--tint); }
+  .ig-tile image-slot{ width:100%; height:100%; }
+  .ig-overlay{ position:absolute; inset:0; background:oklch(0.3 0.08 256 / .55); opacity:0; transition:opacity .3s; display:flex; flex-direction:column; justify-content:flex-end; padding:16px; color:#fff; pointer-events:none; }
+  .ig-tile:hover .ig-overlay{ opacity:1; }
+  .ig-overlay .cap{ font-size:.86rem; font-weight:500; }
+  .ig-overlay .react{ display:flex; gap:16px; font-size:.82rem; font-weight:600; margin-bottom:6px; }
+  .ig-overlay .react span{ display:flex; align-items:center; gap:5px; }
+  .ig-overlay svg{ width:15px; height:15px; }
+  .ig-badge{ position:absolute; top:10px; right:10px; color:#fff; filter:drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
+  .ig-badge svg{ width:20px; height:20px; }
+  .ig-foot{ text-align:center; margin-top:36px; }
+  @media (max-width:760px){ .ig-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  /* lightbox */
+  .lightbox{ position:fixed; inset:0; z-index:200; background:oklch(0.18 0.04 256 / .9); backdrop-filter:blur(6px); display:none; place-items:center; padding:30px; }
+  .lightbox.open{ display:grid; }
+  .lb-card{ background:#fff; border-radius:var(--r-md); overflow:hidden; max-width:520px; width:100%; box-shadow:var(--shadow-lg); animation:pop .4s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes pop{ from{ transform:scale(.92); opacity:0; } }
+  .lb-img{ aspect-ratio:1/1; background:var(--tint); }
+  .lb-img image-slot{ width:100%; height:100%; }
+  .lb-body{ padding:20px 22px; }
+  .lb-body .top{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .lb-body .top .av{ width:36px; height:36px; border-radius:50%; background:var(--blue); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.8rem; }
+  .lb-body .top b{ font-size:.95rem; } .lb-body .top small{ color:var(--ink-soft); display:block; font-size:.78rem; }
+  .lb-body p{ font-size:.95rem; color:var(--ink); }
+  .lb-actions{ display:flex; gap:18px; margin-top:14px; color:var(--ink-soft); }
+  .lb-actions span{ display:flex; align-items:center; gap:6px; font-size:.88rem; font-weight:600; }
+  .lb-actions svg{ width:20px; height:20px; }
+  .lb-close{ position:absolute; top:24px; right:28px; background:rgba(255,255,255,.15); border:none; color:#fff; width:44px; height:44px; border-radius:50%; font-size:1.5rem; cursor:pointer; display:grid; place-items:center; }
+  .lb-close:hover{ background:rgba(255,255,255,.28); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi{ background:var(--tint); overflow:hidden; }
+  .testi-track-wrap{ position:relative; }
+  .testi-track{ display:flex; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .testi-slide{ min-width:100%; padding:0 4px; }
+  .testi-card{ background:var(--surface); border-radius:var(--r-lg); padding:clamp(32px,5vw,60px); box-shadow:var(--shadow-sm); max-width:880px; margin:0 auto; text-align:center; }
+  .testi-quote-mark{ font-family:var(--serif); font-size:5rem; line-height:.6; color:var(--blue); opacity:.25; }
+  .testi-card blockquote{ font-family:var(--serif); font-size:clamp(1.3rem,2.4vw,1.85rem); line-height:1.42; font-weight:400; margin:14px 0 30px; }
+  .testi-author{ display:flex; align-items:center; justify-content:center; gap:14px; }
+  .testi-author .av{ width:54px; height:54px; border-radius:50%; background:var(--tint-2); overflow:hidden; flex-shrink:0; }
+  .testi-author .meta{ text-align:left; }
+  .testi-author b{ font-size:1rem; } .testi-author small{ display:block; color:var(--ink-soft); font-size:.88rem; }
+  .testi-nav{ display:flex; align-items:center; justify-content:center; gap:18px; margin-top:38px; }
+  .testi-arrow{ width:50px; height:50px; border-radius:50%; border:1px solid var(--line); background:#fff; cursor:pointer; display:grid; place-items:center; transition:.25s; color:var(--ink); }
+  .testi-arrow:hover{ background:var(--blue); color:#fff; border-color:var(--blue); }
+  .testi-arrow svg{ width:20px; height:20px; }
+  .testi-dots{ display:flex; gap:9px; }
+  .testi-dots button{ width:9px; height:9px; border-radius:50%; border:none; background:var(--tint-2); cursor:pointer; transition:.25s; padding:0; }
+  .testi-dots button.active{ background:var(--blue); width:26px; border-radius:5px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:60px; align-items:start; }
+  .contact-info h2{ font-size:clamp(1.9rem,3.4vw,2.8rem); margin-bottom:1.2rem; }
+  .contact-info h2 em{ font-family:var(--serif); font-style:italic; color:var(--blue); font-weight:500; }
+  .contact-info .lead{ margin-bottom:2.4rem; }
+  .ci-item{ display:flex; gap:16px; align-items:flex-start; margin-bottom:22px; }
+  .ci-item .ic{ width:48px; height:48px; border-radius:14px; background:var(--tint); color:var(--blue); display:grid; place-items:center; flex-shrink:0; }
+  .ci-item .ic svg{ width:22px; height:22px; }
+  .ci-item h4{ font-size:.82rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); font-weight:600; margin-bottom:3px; }
+  .ci-item p{ font-size:1.05rem; font-weight:500; }
+  .socials{ display:flex; gap:12px; margin-top:30px; }
+  .socials a{ width:46px; height:46px; border-radius:12px; background:var(--surface); border:1px solid var(--line); display:grid; place-items:center; color:var(--ink); transition:.25s; }
+  .socials a:hover{ background:var(--blue); color:#fff; border-color:var(--blue); transform:translateY(-3px); }
+  .socials svg{ width:21px; height:21px; }
+
+  form.contact-form{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(28px,4vw,46px); box-shadow:var(--shadow-sm); }
+  .field{ margin-bottom:20px; }
+  .field.row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:0; }
+  .field label{ display:block; font-size:.88rem; font-weight:600; margin-bottom:8px; }
+  .field input, .field select, .field textarea{
+    width:100%; font-family:inherit; font-size:1rem; color:var(--ink);
+    padding:.85em 1em; border:1px solid var(--line); border-radius:12px; background:var(--bg);
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field textarea{ resize:vertical; min-height:120px; }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--blue); background:#fff; box-shadow:0 0 0 4px oklch(0.53 0.155 274 / .14); }
+  .field input.err, .field textarea.err{ border-color:oklch(0.6 0.2 25); background:oklch(0.97 0.03 25); }
+  .field .msg{ font-size:.8rem; color:oklch(0.55 0.2 25); margin-top:6px; display:none; }
+  .field .msg.show{ display:block; }
+  form .btn-primary{ width:100%; justify-content:center; margin-top:8px; }
+  .form-success{ display:none; text-align:center; padding:30px 10px; }
+  .form-success.show{ display:block; animation:pop .4s; }
+  .form-success .check{ width:72px; height:72px; border-radius:50%; background:oklch(0.92 0.09 168); color:var(--mint-deep); display:grid; place-items:center; margin:0 auto 18px; }
+  .form-success .check svg{ width:38px; height:38px; }
+  .form-success h3{ font-size:1.5rem; margin-bottom:.5rem; }
+  .form-success p{ color:var(--ink-soft); }
+  @media (max-width:860px){ .contact-grid{ grid-template-columns:1fr; gap:48px; } }
+  @media (max-width:520px){ .field.row{ grid-template-columns:1fr; gap:0; } .field.row .field{ margin-bottom:20px; } }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--ink); color:oklch(0.82 0.02 250); padding:72px 0 32px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:48px; border-bottom:1px solid oklch(0.4 0.03 254 / .4); }
+  .foot-brand .logo{ color:#fff; margin-bottom:16px; }
+  .foot-brand p{ font-size:.95rem; max-width:34ch; line-height:1.6; }
+  .foot-col h5{ color:#fff; font-size:.84rem; text-transform:uppercase; letter-spacing:.1em; margin-bottom:18px; }
+  .foot-col a{ display:block; font-size:.95rem; padding:7px 0; transition:color .2s; }
+  .foot-col a:hover{ color:#fff; }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:28px; font-size:.85rem; flex-wrap:wrap; gap:12px; color:oklch(0.65 0.02 250); }
+  @media (max-width:760px){ .foot-grid{ grid-template-columns:1fr 1fr; gap:36px; } }
+  @media (max-width:460px){ .foot-grid{ grid-template-columns:1fr; } }
+
+  /* progress bar */
+  .progress{ position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg, var(--blue), var(--blue-bright)); z-index:200; transition:width .1s; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><img class="mark" src="logo-mark.png" alt="Sercolab" /><span class="wm">serco<b>lab</b></span></a>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Soluções</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contato" class="btn btn-primary">Fale com a gente</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="mobile-menu" id="mobileMenu">
+  <button class="m-close" id="mClose" aria-label="Fechar">&times;</button>
+  <a href="#sobre">Sobre</a>
+  <a href="#servicos">Soluções</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#contato">Contato</a>
+  <a href="#contato" class="btn btn-primary" style="display:inline-flex;margin-top:24px;">Fale com a gente</a>
+</aside>
+
+<a id="top"></a>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-reveal>Desenvolvimento humano & organizacional</span>
+      <h1 data-reveal data-d="1">Pessoas que crescem,<br><em>organizações</em> que transformam.</h1>
+      <p class="lead" data-reveal data-d="2">Treinamentos, consultorias e processos de desenvolvimento humano para empresas, organizações do terceiro setor e instituições públicas.</p>
+      <div class="hero-actions" data-reveal data-d="3">
+        <a href="#servicos" class="btn btn-primary">Conheça nossas soluções
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#galeria" class="btn btn-ghost">Ver a galeria</a>
+      </div>
+      <div class="hero-tags" data-reveal data-d="4">
+        <span class="tag">Liderança</span>
+        <span class="tag">Cultura organizacional</span>
+        <span class="tag">Times de alta performance</span>
+        <span class="tag">Facilitação</span>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal data-d="2">
+      <div class="hero-card">
+        <image-slot id="hero-main" fit="cover" placeholder="Foto de um treinamento / workshop"><div class="ph">foto · treinamento</div></image-slot>
+      </div>
+      <div class="float float-1">
+        <div class="ring" style="background:var(--blue);">+12</div>
+        <div><strong>anos de atuação</strong><small>transformando equipes</small></div>
+      </div>
+      <div class="float float-2">
+        <div class="ring" style="background:var(--mint);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.6" style="width:20px;height:20px;"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div><strong>98% satisfação</strong><small>nas formações</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="clients">
+  <div class="wrap">
+    <p data-reveal>Organizações que confiam na Sercolab</p>
+    <div class="client-row" data-reveal data-d="1">
+      <span class="client">Prefeitura Municipal</span>
+      <span class="client">Instituto Semear</span>
+      <span class="client">Grupo Andrade</span>
+      <span class="client">Coopera+</span>
+      <span class="client">Fundação Avante</span>
+      <span class="client">SENAR</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about pad" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-visual" data-reveal>
+      <div class="stack-a">
+        <image-slot id="about-1" fit="cover" placeholder="Equipe / facilitação"><div class="ph">foto · equipe</div></image-slot>
+      </div>
+      <div class="stack-b">
+        <image-slot id="about-2" fit="cover" placeholder="Detalhe humano"><div class="ph">foto</div></image-slot>
+      </div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow" data-reveal>Quem somos</span>
+      <h2 data-reveal data-d="1">Desenvolvemos <em>pessoas</em> para que organizações realizem o seu propósito.</h2>
+      <p class="lead" data-reveal data-d="2">A Sercolab nasceu da convicção de que toda transformação organizacional começa pelas pessoas. Unimos métodos consistentes e escuta sensível para criar experiências de aprendizagem que geram impacto real.</p>
+      <p data-reveal data-d="2" style="color:var(--ink-soft);">Atuamos lado a lado com empresas, organizações do terceiro setor e instituições governamentais, desenhando soluções sob medida para cada contexto e cultura.</p>
+      <div class="pillars">
+        <div class="pillar" data-reveal data-d="2">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+          <div><h4>Pessoas no centro</h4><small>Aprendizagem que respeita a singularidade de cada equipe.</small></div>
+        </div>
+        <div class="pillar" data-reveal data-d="3">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.1L12 17l-5.5 2.3 1-6.1L3 8.9 9 8z"/></svg></div>
+          <div><h4>Método com propósito</h4><small>Práticas baseadas em evidências e experiência de campo.</small></div>
+        </div>
+        <div class="pillar" data-reveal data-d="3">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+          <div><h4>Impacto mensurável</h4><small>Indicadores claros para acompanhar a evolução.</small></div>
+        </div>
+        <div class="pillar" data-reveal data-d="4">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div><h4>Construção conjunta</h4><small>Soluções cocriadas com quem vive a realidade.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services pad" id="servicos">
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <span class="eyebrow" data-reveal>O que fazemos</span>
+        <h2 class="section-title" data-reveal data-d="1">Soluções de desenvolvimento<br>feitas para o seu contexto</h2>
+      </div>
+      <p class="lead" data-reveal data-d="2">Cada jornada é desenhada a partir dos desafios reais da sua organização — do diagnóstico à implementação.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card" data-reveal data-d="1">
+        <div class="svc-num">01</div>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h20v14H2z"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Treinamentos & Formações</h3>
+        <p>Programas presenciais e online que desenvolvem competências técnicas e comportamentais com método e prática.</p>
+        <ul class="svc-list"><li>Liderança e gestão de pessoas</li><li>Comunicação e trabalho em equipe</li><li>Trilhas de aprendizagem sob medida</li></ul>
+      </article>
+      <article class="svc-card" data-reveal data-d="2">
+        <div class="svc-num">02</div>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <h3>Consultorias Organizacionais</h3>
+        <p>Acompanhamento estratégico para estruturar processos de gestão de pessoas, cultura e clima organizacional.</p>
+        <ul class="svc-list"><li>Diagnóstico de cultura e clima</li><li>Gestão de mudança</li><li>Planejamento estratégico participativo</li></ul>
+      </article>
+      <article class="svc-card" data-reveal data-d="1">
+        <div class="svc-num">03</div>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+        <h3>Desenvolvimento Humano</h3>
+        <p>Processos de autoconhecimento, mentoria e coaching que conectam propósito individual e coletivo.</p>
+        <ul class="svc-list"><li>Mentoria de lideranças</li><li>Desenvolvimento de carreira</li><li>Bem-estar e saúde emocional</li></ul>
+      </article>
+      <article class="svc-card" data-reveal data-d="2">
+        <div class="svc-num">04</div>
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+        <h3>Palestras & Facilitação</h3>
+        <p>Encontros inspiradores e facilitação de grupos para mobilizar pessoas em torno de objetivos comuns.</p>
+        <ul class="svc-list"><li>Palestras e keynotes</li><li>Facilitação de workshops</li><li>Eventos e convenções</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats pad">
+  <div class="wrap stats-grid">
+    <div class="stat" data-reveal data-d="1"><div class="num" data-count="12" data-suffix="+">0</div><div class="lbl">anos de atuação</div></div>
+    <div class="stat" data-reveal data-d="2"><div class="num" data-count="180" data-suffix="+">0</div><div class="lbl">organizações atendidas</div></div>
+    <div class="stat" data-reveal data-d="3"><div class="num" data-count="9" data-suffix="mil+">0</div><div class="lbl">pessoas impactadas</div></div>
+    <div class="stat" data-reveal data-d="4"><div class="num" data-count="98" data-suffix="%">0</div><div class="lbl">de satisfação</div></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY (instagram) ============ -->
+<section class="gallery pad" id="galeria">
+  <div class="wrap">
+    <div class="ig-head">
+      <div class="ig-avatar"><div class="inner"><img src="logo-full.jpg" alt="Sercolab" style="width:100%;height:100%;object-fit:cover;" /></div></div>
+      <div class="ig-meta">
+        <div class="ig-handle">
+          <h3>@_sercolab</h3>
+          <span class="verified" title="Verificado"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 1.8 3-.3 1 2.8 2.6 1.5-.6 3 1.6 2.6-2 2.2.3 3-2.8.9-1.5 2.6-2.9-.8L12 23l-2.4-1.4-2.9.8-1.5-2.6-2.8-.9.3-3-2-2.2 1.6-2.6-.6-3L4.6 4.3l1-2.8 3 .3z"/><path d="M9 12l2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a href="#contato" class="ig-follow">Seguir</a>
+        </div>
+        <div class="ig-stats"><span><b>248</b> publicações</span><span><b>5.412</b> seguidores</span><span><b>312</b> seguindo</span></div>
+        <p class="ig-bio">Treinamentos · Consultorias · Desenvolvimento Humano 🌱 Pessoas que crescem, organizações que transformam. ↓ Confira nossos bastidores</p>
+      </div>
+    </div>
+
+    <div class="ig-grid" id="igGrid"></div>
+
+    <div class="ig-foot" data-reveal>
+      <a href="https://www.instagram.com/_sercolab" target="_blank" rel="noopener" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Seguir @_sercolab no Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Fechar">&times;</button>
+  <div class="lb-card">
+    <div class="lb-img"><image-slot id="lb-img" fit="cover" placeholder="Foto"><div class="ph">foto</div></image-slot></div>
+    <div class="lb-body">
+      <div class="top"><div class="av">S</div><div><b>_sercolab</b><small id="lbLoc">São Paulo, Brasil</small></div></div>
+      <p id="lbCap"></p>
+      <div class="lb-actions">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg><b id="lbLikes">0</b></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-9 8.5 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0112 3a8.5 8.5 0 019 8.5z"/></svg>Comentar</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testi pad" id="depoimentos">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:48px;">
+      <span class="eyebrow center" data-reveal>Prova social</span>
+      <h2 class="section-title" data-reveal data-d="1">O que dizem sobre a Sercolab</h2>
+    </div>
+    <div class="testi-track-wrap" data-reveal data-d="1">
+      <div class="testi-track" id="testiTrack"></div>
+      <div class="testi-nav">
+        <button class="testi-arrow" id="testiPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-arrow" id="testiNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact pad" id="contato">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow" data-reveal>Vamos conversar</span>
+      <h2 data-reveal data-d="1">Pronto para <em>transformar</em> sua organização?</h2>
+      <p class="lead" data-reveal data-d="2">Conte o seu desafio e desenhamos juntos a melhor jornada de desenvolvimento para o seu time.</p>
+      <div data-reveal data-d="2">
+        <div class="ci-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 7l8 5 8-5"/></svg></div>
+          <div><h4>E-mail</h4><p>contato@sercolab.com.br</p></div>
+        </div>
+        <div class="ci-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div>
+          <div><h4>WhatsApp</h4><p>(11) 9 9999-0000</p></div>
+        </div>
+        <div class="ci-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Atendimento</h4><p>Todo o Brasil · presencial e online</p></div>
+        </div>
+      </div>
+      <div class="socials" data-reveal data-d="3">
+        <a href="https://www.instagram.com/_sercolab" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3zM9 8.98h3.8v1.64h.05c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.65 4.76 6.1v6.31h-4v-5.6c0-1.33-.02-3.05-1.86-3.05-1.86 0-2.15 1.45-2.15 2.95v5.7H9z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 002 8.2 31 31 0 002 12a31 31 0 00.1 3.8A3 3 0 004.1 18c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 002.1-2.2A31 31 0 0022 12a31 31 0 00-.1-3.8z"/><path d="M10 15l5-3-5-3z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate data-reveal data-d="2">
+      <div class="field row">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" />
+          <div class="msg">Por favor, informe seu nome.</div>
+        </div>
+        <div class="field">
+          <label for="empresa">Organização</label>
+          <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" />
+          <div class="msg">Informe sua organização.</div>
+        </div>
+      </div>
+      <div class="field row">
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="voce@empresa.com" />
+          <div class="msg">Informe um e-mail válido.</div>
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo de organização</label>
+          <select id="tipo" name="tipo">
+            <option value="">Selecione</option>
+            <option>Empresa privada</option>
+            <option>Terceiro setor / ONG</option>
+            <option>Governo / setor público</option>
+            <option>Outro</option>
+          </select>
+          <div class="msg">Selecione uma opção.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="interesse">Interesse</label>
+        <select id="interesse" name="interesse">
+          <option value="">Selecione um serviço</option>
+          <option>Treinamentos & Formações</option>
+          <option>Consultorias Organizacionais</option>
+          <option>Desenvolvimento Humano</option>
+          <option>Palestras & Facilitação</option>
+        </select>
+        <div class="msg">Selecione um serviço.</div>
+      </div>
+      <div class="field">
+        <label for="mensagem">Conte seu desafio</label>
+        <textarea id="mensagem" name="mensagem" placeholder="Descreva brevemente o que você procura..."></textarea>
+        <div class="msg">Escreva uma breve mensagem.</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Enviar mensagem
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>Mensagem enviada!</h3>
+      <p>Obrigado pelo contato. Nossa equipe responderá em breve. 🌱</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><img class="mark" src="logo-mark.png" alt="Sercolab" /><span class="wm" style="color:#fff;">serco<b style="color:var(--mint)">lab</b></span></a>
+        <p>Laboratório colaborativo de desenvolvimento humano e organizacional para empresas, terceiro setor e governo. Pessoas que crescem, organizações que transformam.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Soluções</h5>
+        <a href="#servicos">Treinamentos</a>
+        <a href="#servicos">Consultorias</a>
+        <a href="#servicos">Desenvolvimento Humano</a>
+        <a href="#servicos">Palestras</a>
+      </div>
+      <div class="foot-col">
+        <h5>Institucional</h5>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="foot-col">
+        <h5>Conecte-se</h5>
+        <a href="https://www.instagram.com/_sercolab" target="_blank" rel="noopener">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">YouTube</a>
+        <a href="#contato">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Sercolab. Todos os direitos reservados.</span>
+      <span>Feito com propósito · Brasil</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- nav scroll ---------- */
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  function onScroll(){
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (window.scrollY / h * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- mobile menu ---------- */
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  const scrim = document.getElementById('scrim');
+  const mClose = document.getElementById('mClose');
+  function toggleMenu(open){ menu.classList.toggle('open', open); scrim.classList.toggle('open', open); }
+  burger.addEventListener('click', ()=>toggleMenu(true));
+  mClose.addEventListener('click', ()=>toggleMenu(false));
+  scrim.addEventListener('click', ()=>toggleMenu(false));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>toggleMenu(false)));
+
+  /* ---------- reveal on scroll ---------- */
+  function reveal(el){ el.classList.add('in'); }
+  function inView(el){ const r = el.getBoundingClientRect(); return r.top < (window.innerHeight||0) * 0.92 && r.bottom > 0; }
+  let io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } });
+    }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+  }
+  function observeReveal(el){
+    if(inView(el)){ reveal(el); return; }
+    if(io){ io.observe(el); } else { reveal(el); }
+  }
+  function scanReveal(){ document.querySelectorAll('[data-reveal]:not(.in)').forEach(el=>{ if(inView(el)) reveal(el); }); }
+  document.querySelectorAll('[data-reveal]').forEach(observeReveal);
+  // fallbacks for environments where IO never fires
+  window.addEventListener('scroll', scanReveal, {passive:true});
+  document.addEventListener('scroll', scanReveal, {passive:true});
+  window.addEventListener('load', scanReveal);
+  setTimeout(scanReveal, 300);
+  setTimeout(()=>document.querySelectorAll('[data-reveal]:not(.in)').forEach(el=>{ if(el.getBoundingClientRect().top < window.innerHeight) reveal(el); }), 1200);
+
+  /* ---------- count up ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  function runCount(el){
+    if(el.dataset.done) return; el.dataset.done = '1';
+    const target = +el.dataset.count, suffix = el.dataset.suffix||'';
+    let cur = 0, steps = 60, inc = target/steps;
+    const t = setInterval(()=>{
+      cur += inc;
+      if(cur >= target){ cur = target; clearInterval(t); }
+      el.textContent = Math.round(cur) + suffix;
+    }, 18);
+  }
+  function scanCount(){ counters.forEach(el=>{ const r=el.getBoundingClientRect(); if(r.top < window.innerHeight*0.9 && r.bottom>0) runCount(el); }); }
+  if('IntersectionObserver' in window){
+    const cio = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ runCount(e.target); cio.unobserve(e.target); } });
+    }, {threshold:0.4});
+    counters.forEach(c=>cio.observe(c));
+  }
+  window.addEventListener('scroll', scanCount, {passive:true});
+  document.addEventListener('scroll', scanCount, {passive:true});
+  setTimeout(scanCount, 400);
+
+  /* ---------- gallery data ---------- */
+  const posts = [
+    {cap:'Workshop de liderança com gestores públicos 💡', likes:342, loc:'Brasília, DF', tag:'reel'},
+    {cap:'Dinâmica de times de alta performance ⚡', likes:271, loc:'São Paulo, SP'},
+    {cap:'Facilitação na convenção anual do Grupo Andrade', likes:418, loc:'Belo Horizonte, MG'},
+    {cap:'Bastidores da nossa formação em comunicação 🎤', likes:198, loc:'São Paulo, SP', tag:'reel'},
+    {cap:'Encontro de desenvolvimento humano no terceiro setor 🌱', likes:523, loc:'Recife, PE'},
+    {cap:'Mentoria de carreira: cada jornada importa', likes:289, loc:'Curitiba, PR'},
+    {cap:'Palestra: cultura que transforma organizações', likes:612, loc:'Porto Alegre, RS', tag:'reel'},
+    {cap:'Time Sercolab em mais um projeto de impacto 💙', likes:357, loc:'São Paulo, SP'}
+  ];
+  const igGrid = document.getElementById('igGrid');
+  const reelIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M9 3l2.5 5M15 3l2.5 5"/><path d="M10 11l5 2.5L10 16z" fill="#fff" stroke="none"/></svg>';
+  posts.forEach((p,i)=>{
+    const tile = document.createElement('div');
+    tile.className = 'ig-tile';
+    tile.setAttribute('data-reveal',''); tile.setAttribute('data-d', String((i%4)+1));
+    tile.innerHTML = `
+      <image-slot id="ig-${i}" fit="cover" placeholder="Post ${i+1}"><div class="ph">post ${i+1}</div></image-slot>
+      ${p.tag==='reel' ? `<div class="ig-badge">${reelIcon}</div>` : ''}
+      <div class="ig-overlay">
+        <div class="react">
+          <span><svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>${p.likes}</span>
+          <span><svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M21 11.5a8.38 8.38 0 01-9 8.5 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0112 3a8.5 8.5 0 019 8.5z"/></svg>${Math.round(p.likes/9)}</span>
+        </div>
+        <div class="cap">${p.cap}</div>
+      </div>`;
+    tile.addEventListener('click', ()=>openLightbox(i));
+    igGrid.appendChild(tile);
+    observeReveal(tile);
+  });
+
+  /* ---------- lightbox ---------- */
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  function openLightbox(i){
+    const p = posts[i];
+    document.getElementById('lbCap').textContent = p.cap;
+    document.getElementById('lbLoc').textContent = p.loc;
+    document.getElementById('lbLikes').textContent = p.likes;
+    // mirror the same image slot id so a filled photo shows in the lightbox too
+    lbImg.setAttribute('id','ig-'+i);
+    lb.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeLightbox(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.setAttribute('id','lb-img'); }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  lb.addEventListener('click', e=>{ if(e.target===lb) closeLightbox(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLightbox(); });
+
+  /* ---------- testimonials ---------- */
+  const testimonials = [
+    {q:'A Sercolab transformou a forma como nossa equipe se comunica. Os treinamentos foram práticos, humanos e profundamente conectados à nossa realidade.', n:'Mariana Lopes', r:'Diretora de RH · Grupo Andrade'},
+    {q:'Conduziram nosso processo de mudança organizacional com sensibilidade e método. O impacto nos indicadores de clima foi imediato.', n:'Carlos Tavares', r:'Secretário de Gestão · Prefeitura Municipal'},
+    {q:'Como organização do terceiro setor, precisávamos de algo sob medida. A escuta e o cuidado da equipe fizeram toda a diferença.', n:'Aline Ferreira', r:'Coordenadora · Instituto Semear'},
+    {q:'As palestras energizaram nossa convenção anual. Saímos com clareza de propósito e um time muito mais conectado.', n:'Rodrigo Mendes', r:'CEO · Coopera+'}
+  ];
+  const track = document.getElementById('testiTrack');
+  const dotsWrap = document.getElementById('testiDots');
+  testimonials.forEach((t,i)=>{
+    const s = document.createElement('div'); s.className='testi-slide';
+    s.innerHTML = `<div class="testi-card">
+        <div class="testi-quote-mark">&ldquo;</div>
+        <blockquote>${t.q}</blockquote>
+        <div class="testi-author">
+          <div class="av"><image-slot id="testi-${i}" fit="cover" placeholder="Foto"><div class="ph">foto</div></image-slot></div>
+          <div class="meta"><b>${t.n}</b><small>${t.r}</small></div>
+        </div>
+      </div>`;
+    track.appendChild(s);
+    const d = document.createElement('button'); d.setAttribute('aria-label','Depoimento '+(i+1));
+    if(i===0) d.className='active';
+    d.addEventListener('click', ()=>goTesti(i));
+    dotsWrap.appendChild(d);
+  });
+  let ti = 0;
+  function goTesti(i){
+    ti = (i + testimonials.length) % testimonials.length;
+    track.style.transform = `translateX(-${ti*100}%)`;
+    dotsWrap.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('active', k===ti));
+  }
+  document.getElementById('testiPrev').addEventListener('click', ()=>{ goTesti(ti-1); resetAuto(); });
+  document.getElementById('testiNext').addEventListener('click', ()=>{ goTesti(ti+1); resetAuto(); });
+  let auto = setInterval(()=>goTesti(ti+1), 6000);
+  function resetAuto(){ clearInterval(auto); auto = setInterval(()=>goTesti(ti+1), 6000); }
+
+  /* ---------- form validation ---------- */
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    let ok = true;
+    const checks = [
+      {el:'nome', test:v=>v.trim().length>1},
+      {el:'empresa', test:v=>v.trim().length>1},
+      {el:'email', test:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)},
+      {el:'tipo', test:v=>v!==''},
+      {el:'interesse', test:v=>v!==''},
+      {el:'mensagem', test:v=>v.trim().length>4}
+    ];
+    checks.forEach(c=>{
+      const el = document.getElementById(c.el);
+      const msg = el.parentElement.querySelector('.msg');
+      const valid = c.test(el.value);
+      el.classList.toggle('err', !valid);
+      if(msg) msg.classList.toggle('show', !valid);
+      if(!valid) ok = false;
+    });
+    if(ok){
+      form.style.display='none';
+      success.classList.add('show');
+      success.scrollIntoView ? null : null;
+    }
+  });
+  form.querySelectorAll('input,select,textarea').forEach(el=>{
+    el.addEventListener('input', ()=>{ el.classList.remove('err'); const m=el.parentElement.querySelector('.msg'); if(m) m.classList.remove('show'); });
+  });
+
+  /* ---------- smooth anchor offset ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      if(id.length>1){
+        const t = document.querySelector(id);
+        if(t){ e.preventDefault(); const y = t.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({top:y, behavior:'smooth'}); }
+      }
+    });
+  });
+</script>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#4A60C6"/>
+    <path d="M42 28h18l-10 14h12l-22 30 8-22H38z" fill="#06F4B8"/>
+  </svg>
+</template>
+</body>
+</html>
